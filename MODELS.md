@@ -9,6 +9,22 @@ cd llama.cpp
 rm -rf build ; git pull ; cmake -B build -DGGML_VULKAN=ON && cmake --build build --config Release -j $(nproc)
 ```
 
+## LiquidAI/LFM3-1.7B-GGUF
+
+**VRAM:** ~7.3 GB
+
+```bash
+~/llama.cpp/build/bin/llama-server \
+    -hf 'LiquidAI/LFM3-1.7B-GGUF:Q5_K_M' \
+    --alias 'LiquidAI/LFM3-1.7B-GGUF' \
+    -ngl -1 \
+    -np 1 \
+    --temp 0.1 --top-k 50 --repeat-penalty 1.1 -fa on \
+    --spec-default \
+    --tools all \
+    --ui
+```
+
 ## LiquidAI/LFM2.5-8B-A1B
 
 **VRAM:** ~7.3 GB

@@ -1,0 +1,39 @@
+[project]
+name = "agent"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "aiohttp[speedups]>=3.14.5",
+    "openai>=3.58.0",
+    "pillow>=13.0.0",
+    "prompt-toolkit>=3.0.53",
+    "pygame>=2.6.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "python-dotenv>=1.2.4",
+    "rich>=15.0.0",
+    "ruff>=0.17.6",
+    "ty>=0.0.109",
+    "typesafe-sdk>=0.7.6",
+]
+
+[tool.ruff]
+# Line length is intentionally not enforced: never wrap/break long lines.
+line-length = 1000
+# Vendored agent skills (and their scripts) are not part of this project's code:
+# ignore `.agents/skills` directories at any depth of the repo (as ty does).
+extend-exclude = ["**/.agents/skills/"]
+
+[tool.ruff.lint]
+# Keep line-length linting off (E501 is not in the default select; pinned here for policy).
+ignore = ["E501"]
+
+[tool.ty.src]
+# Vendored agent skills (and their scripts) are not part of this project's code:
+# ignore `.agents/skills` directories at any depth of the repo.
+exclude = ["**/.agents/skills/"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+asyncio_default_fixture_loop_scope = "function"
