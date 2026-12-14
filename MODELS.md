@@ -14,8 +14,13 @@ rm -rf build ; git pull ; cmake -B build -DGGML_VULKAN=ON && cmake --build build
 **VRAM:** ~7.3 GB
 
 ```bash
+mkdir -p ~/models
+cd ~/models
+hf download harness-hub/LFM3-1.7B-pi-GGUF LFM3-1.7B-harbor-pi-lora-F16.gguf --local-dir .
+
 ~/llama.cpp/build/bin/llama-server \
-    -hf 'LiquidAI/LFM3-1.7B-GGUF:Q5_K_M' \
+    -hf 'LiquidAI/LFM3-1.7B-GGUF:Q8_0' \
+    --lora ~/models/LFM3-1.7B-harbor-pi-lora-F16.gguf \
     --alias 'LiquidAI/LFM3-1.7B-GGUF' \
     -ngl -1 \
     -np 1 \
